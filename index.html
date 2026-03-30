@@ -3,174 +3,321 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Anurag | Developer Portfolio</title>
+    <title>Anurag Panthi — Full-Stack Developer</title>
     <meta
       name="description"
-      content="Developer portfolio highlighting JavaScript, PostgreSQL, MongoDB, and TypeORM skills."
+      content="Full-stack developer specialising in JavaScript, PostgreSQL, MongoDB, and TypeORM."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header class="site-header">
-      <div class="container header-inner">
-        <div class="ai-banner">
-          <span class="ai-dot"></span>
-        </div>
-        <nav class="nav">
-          <div class="logo">Anurag.dev</div>
-          <button class="nav-toggle" aria-label="Toggle navigation">
-            <span></span><span></span>
-          </button>
-          <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </nav>
-        <section class="hero">
-          <div class="hero-text">
-            <p class="eyebrow">Full‑Stack Developer</p>
-            <h1>
-              Building data‑driven web apps with clean, modern JavaScript.
-            </h1>
-            <p class="hero-subtitle">
-              I work with <strong>JavaScript</strong>,
-              <strong>PostgreSQL</strong>, <strong>MongoDB</strong>, and
-              <strong>TypeORM</strong> to design and build reliable backends and
-              polished frontends.
-            </p>
-            <div class="hero-actions">
-              <a href="#projects" class="btn primary">View Projects</a>
-              <a href="#contact" class="btn ghost">Contact Me</a>
-            </div>
-            <div class="hero-meta">
-              <span>Open to freelance & collaboration</span>
-              <span class="dot">•</span>
-              <span>Based on learning & experimentation</span>
-            </div>
+    <!-- NAV -->
+    <nav class="nav" id="nav">
+      <div class="nav-inner">
+        <a href="#" class="logo">AP<span class="logo-dot">.</span></a>
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+        >
+          <span></span><span></span>
+        </button>
+        <ul class="nav-links" id="nav-links" role="list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="#contact" class="nav-cta">Hire me</a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero" id="home">
+      <div class="hero-bg">
+        <div class="hero-glow glow-1"></div>
+        <div class="hero-glow glow-2"></div>
+        <div class="grid-overlay"></div>
+      </div>
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <div class="badge">
+            <span class="badge-dot"></span>
+            Available for freelance &amp; collaboration
           </div>
-          <div class="hero-card">
-            <div class="code-card">
-              <div class="code-header">
-                <span class="dot red"></span>
-                <span class="dot amber"></span>
-                <span class="dot green"></span>
-                <span class="code-title">stack.config.ts</span>
-              </div>
-              <pre><code class="code-block">
-type Stack = {
-  language: string;
-  db: string[];
-  orm: string;
+          <h1>
+            Hi, I'm <span class="name-highlight">Anurag</span><br />
+            I build full-stack<br />web applications.
+          </h1>
+          <p class="hero-sub">
+            I craft reliable backends and polished frontends using
+            <strong>JavaScript</strong>, <strong>PostgreSQL</strong>,
+            <strong>MongoDB</strong>, and <strong>TypeORM</strong>.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">See my work</a>
+            <a href="#contact" class="btn btn-ghost">Get in touch</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="code-card">
+            <div class="code-bar">
+              <span class="cb red"></span>
+              <span class="cb amber"></span>
+              <span class="cb green"></span>
+              <span class="code-filename">stack.config.ts</span>
+            </div>
+            <pre
+              class="code-pre"
+            ><code><span class="t-keyword">type</span> <span class="t-type">Stack</span> = {
+  language: <span class="t-str">string</span>;
+  databases: <span class="t-str">string</span>[];
+  orm: <span class="t-str">string</span>;
 };
 
-export const anuragStack: Stack = {
-  language: "JavaScript",
-  db: ["PostgreSQL", "MongoDB"],
-  orm: "TypeORM"
-};
-              </code></pre>
+<span class="t-keyword">export const</span> <span class="t-var">myStack</span>: <span class="t-type">Stack</span> = {
+  language: <span class="t-str">"JavaScript"</span>,
+  databases: [
+    <span class="t-str">"PostgreSQL"</span>,
+    <span class="t-str">"MongoDB"</span>
+  ],
+  orm: <span class="t-str">"TypeORM"</span>
+};</code></pre>
+          </div>
+          <div class="stat-chips">
+            <div class="chip">
+              <span class="chip-num">2+</span
+              ><span class="chip-label">Years building</span>
+            </div>
+            <div class="chip">
+              <span class="chip-num">3</span
+              ><span class="chip-label">Projects shipped</span>
+            </div>
+            <div class="chip">
+              <span class="chip-num">4</span
+              ><span class="chip-label">Core technologies</span>
             </div>
           </div>
-        </section>
+        </div>
       </div>
+      <a href="#about" class="scroll-hint" aria-label="Scroll to about section">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path
+            d="M10 4v12M4 10l6 6 6-6"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
     </header>
 
     <main>
+      <!-- ABOUT -->
       <section id="about" class="section">
-        <div class="container section-inner">
-          <div class="section-header">
-            <h2>About</h2>
-            <p>
-              I enjoy turning ideas into full‑stack applications, especially
-              where data modeling and APIs meet clean, minimal UI.
-            </p>
-          </div>
-          <div class="two-column">
-            <div>
+        <div class="container">
+          <div class="section-label">01 — About</div>
+          <div class="about-grid">
+            <div class="about-text">
+              <h2>Building products I'd<br />be proud to use.</h2>
               <p>
-                This portfolio is intentionally simple and focused on learning.
-                The goal is to showcase a solid tech stack (JavaScript,
-                PostgreSQL, MongoDB, TypeORM) while keeping the design clean and
-                easy to extend.
+                I'm a full-stack developer focused on the intersection of data
+                and UI — where well-designed APIs meet clean, minimal
+                interfaces. I enjoy turning complex requirements into
+                applications that are simple to use and easy to maintain.
               </p>
               <p>
-                You can use this as a base to experiment with new features, hook
-                it up to a real backend, or recreate it with your favorite
-                framework.
+                This portfolio showcases my core stack and a few example
+                projects. Whether you need a REST API, a database schema, or a
+                polished frontend, I'm happy to talk through what you're
+                building.
               </p>
             </div>
-            <div class="highlight-card">
-              <h3>Currently Exploring</h3>
-              <ul>
-                <li>Building REST APIs with Node.js & TypeORM</li>
-                <li>Schema design in PostgreSQL & MongoDB</li>
-                <li>Clean component‑based UI and design systems</li>
+            <div class="currently-card">
+              <h3>Currently exploring</h3>
+              <ul class="explore-list">
+                <li>
+                  <svg class="check-icon" viewBox="0 0 16 16" fill="none">
+                    <circle
+                      cx="8"
+                      cy="8"
+                      r="7"
+                      stroke="currentColor"
+                      stroke-width="1.2"
+                    />
+                    <path
+                      d="M5 8l2 2 4-4"
+                      stroke="currentColor"
+                      stroke-width="1.3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  REST APIs with Node.js &amp; TypeORM
+                </li>
+                <li>
+                  <svg class="check-icon" viewBox="0 0 16 16" fill="none">
+                    <circle
+                      cx="8"
+                      cy="8"
+                      r="7"
+                      stroke="currentColor"
+                      stroke-width="1.2"
+                    />
+                    <path
+                      d="M5 8l2 2 4-4"
+                      stroke="currentColor"
+                      stroke-width="1.3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  Schema design in PostgreSQL &amp; MongoDB
+                </li>
+                <li>
+                  <svg class="check-icon" viewBox="0 0 16 16" fill="none">
+                    <circle
+                      cx="8"
+                      cy="8"
+                      r="7"
+                      stroke="currentColor"
+                      stroke-width="1.2"
+                    />
+                    <path
+                      d="M5 8l2 2 4-4"
+                      stroke="currentColor"
+                      stroke-width="1.3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  Component-based UI &amp; design systems
+                </li>
               </ul>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="skills" class="section section-alt">
-        <div class="container section-inner">
-          <div class="section-header">
-            <h2>Tech Stack</h2>
-            <p>Technologies I use to build full‑stack applications.</p>
-          </div>
+      <!-- SKILLS -->
+      <section id="skills" class="section section-tinted">
+        <div class="container">
+          <div class="section-label">02 — Tech stack</div>
+          <h2 class="section-title">What I work with</h2>
+          <p class="section-sub">
+            Four technologies I use together to ship complete, production-ready
+            applications.
+          </p>
           <div class="skills-grid">
-            <div class="skill-card">
+            <div class="skill-card" data-tech="js">
+              <div class="skill-icon">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <rect width="32" height="32" rx="8" fill="#F7DF1E" />
+                  <path
+                    d="M8 24.5l2.3-1.4c.45.8.85 1.47 1.83 1.47.93 0 1.52-.36 1.52-1.77V14h2.84v8.84c0 2.92-1.71 4.25-4.2 4.25-2.25 0-3.56-1.17-4.29-2.59zM19 24.2l2.3-1.33c.6 1 1.38 1.74 2.76 1.74 1.16 0 1.9-.58 1.9-1.38 0-.96-.76-1.3-2.04-1.86l-.7-.3c-2.02-.86-3.36-1.94-3.36-4.22 0-2.1 1.6-3.7 4.1-3.7 1.78 0 3.06.62 3.98 2.24L25.7 16.6c-.48-.86-1-.2-2.04-.2-.93 0-1.52.6-1.52 1.4 0 .97.6 1.37 1.97 1.97l.7.3c2.38 1.02 3.72 2.06 3.72 4.4 0 2.52-1.98 3.9-4.64 3.9-2.6 0-4.28-1.24-5.1-2.87"
+                    fill="#000"
+                  />
+                </svg>
+              </div>
               <h3>JavaScript</h3>
-              <p>
-                Modern JavaScript for building interactive client‑side
-                experiences and backend services.
-              </p>
-              <ul>
-                <li>Async/await & promises</li>
+              <p>Modern JS for interactive frontends and backend services.</p>
+              <ul class="skill-tags">
+                <li>Async / await</li>
                 <li>Modular architecture</li>
                 <li>API integration</li>
               </ul>
             </div>
-            <div class="skill-card">
+
+            <div class="skill-card" data-tech="pg">
+              <div class="skill-icon">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <rect width="32" height="32" rx="8" fill="#336791" />
+                  <text
+                    x="16"
+                    y="22"
+                    text-anchor="middle"
+                    font-size="14"
+                    font-weight="700"
+                    fill="white"
+                    font-family="monospace"
+                  >
+                    PG
+                  </text>
+                </svg>
+              </div>
               <h3>PostgreSQL</h3>
               <p>
-                Relational database design, efficient queries, and data
-                integrity using Postgres.
+                Relational database design with efficient queries and data
+                integrity.
               </p>
-              <ul>
-                <li>Schema design & relations</li>
-                <li>Joins & indexing basics</li>
-                <li>Migrations (via TypeORM)</li>
+              <ul class="skill-tags">
+                <li>Schema &amp; relations</li>
+                <li>Joins &amp; indexing</li>
+                <li>Migrations</li>
               </ul>
             </div>
-            <div class="skill-card">
+
+            <div class="skill-card" data-tech="mg">
+              <div class="skill-icon">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <rect width="32" height="32" rx="8" fill="#47A248" />
+                  <text
+                    x="16"
+                    y="22"
+                    text-anchor="middle"
+                    font-size="11"
+                    font-weight="700"
+                    fill="white"
+                    font-family="monospace"
+                  >
+                    MDB
+                  </text>
+                </svg>
+              </div>
               <h3>MongoDB</h3>
               <p>
-                Document‑based data modeling for flexible, JSON‑like storage and
-                APIs.
+                Document-based data modelling for flexible, JSON-like storage.
               </p>
-              <ul>
-                <li>Collections & documents</li>
-                <li>Aggregation basics</li>
-                <li>Designing flexible schemas</li>
+              <ul class="skill-tags">
+                <li>Collections &amp; docs</li>
+                <li>Aggregation</li>
+                <li>Flexible schemas</li>
               </ul>
             </div>
-            <div class="skill-card">
+
+            <div class="skill-card" data-tech="to">
+              <div class="skill-icon">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <rect width="32" height="32" rx="8" fill="#E83524" />
+                  <text
+                    x="16"
+                    y="22"
+                    text-anchor="middle"
+                    font-size="10"
+                    font-weight="700"
+                    fill="white"
+                    font-family="monospace"
+                  >
+                    ORM
+                  </text>
+                </svg>
+              </div>
               <h3>TypeORM</h3>
               <p>
-                Mapping JavaScript/TypeScript models to SQL databases with a
-                clean, typed API.
+                Mapping TypeScript models to SQL databases with a clean typed
+                API.
               </p>
-              <ul>
-                <li>Entities & repositories</li>
-                <li>Relations & migrations</li>
+              <ul class="skill-tags">
+                <li>Entities &amp; repos</li>
+                <li>Relations</li>
                 <li>PostgreSQL integration</li>
               </ul>
             </div>
@@ -178,119 +325,225 @@ export const anuragStack: Stack = {
         </div>
       </section>
 
+      <!-- PROJECTS -->
       <section id="projects" class="section">
-        <div class="container section-inner">
-          <div class="section-header">
-            <h2>Projects</h2>
-            <p>
-              Example project ideas you can build or replace with your real
-              work.
-            </p>
-          </div>
+        <div class="container">
+          <div class="section-label">03 — Projects</div>
+          <h2 class="section-title">Things I've built</h2>
+          <p class="section-sub">
+            A selection of projects demonstrating my full-stack capabilities.
+          </p>
           <div class="projects-grid">
-            <article class="project-card">
-              <div class="project-label">Full‑Stack</div>
+            <article class="project-card project-featured">
+              <div class="project-top">
+                <span class="project-tag">Full-Stack</span>
+                <div class="project-links">
+                  <a href="#" aria-label="View code" class="icon-link">
+                    <svg viewBox="0 0 20 20" fill="none">
+                      <path
+                        d="M6.5 7L2 10l4.5 3M13.5 7L18 10l-4.5 3M11.5 5l-3 10"
+                        stroke="currentColor"
+                        stroke-width="1.4"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </a>
+                </div>
+              </div>
               <h3>TaskFlow API</h3>
               <p>
-                A task management API built with Node.js, TypeORM, and
-                PostgreSQL, featuring authentication and role‑based access
-                control.
+                A task management REST API with authentication and role-based
+                access control, built for teams who need reliable data handling.
               </p>
-              <ul class="project-meta">
-                <li>Node.js • JavaScript</li>
-                <li>PostgreSQL • TypeORM</li>
-              </ul>
+              <div class="project-stack">
+                <span>Node.js</span><span>JavaScript</span
+                ><span>PostgreSQL</span><span>TypeORM</span>
+              </div>
             </article>
+
             <article class="project-card">
-              <div class="project-label">Backend</div>
+              <div class="project-top">
+                <span class="project-tag">Backend</span>
+                <div class="project-links">
+                  <a href="#" aria-label="View code" class="icon-link">
+                    <svg viewBox="0 0 20 20" fill="none">
+                      <path
+                        d="M6.5 7L2 10l4.5 3M13.5 7L18 10l-4.5 3M11.5 5l-3 10"
+                        stroke="currentColor"
+                        stroke-width="1.4"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </a>
+                </div>
+              </div>
               <h3>Analytics Event Store</h3>
               <p>
-                Event collection service using MongoDB for flexible event
-                schemas and time‑series queries for dashboards.
+                Event collection service using MongoDB for flexible schemas and
+                time-series dashboard queries.
               </p>
-              <ul class="project-meta">
-                <li>JavaScript</li>
-                <li>MongoDB</li>
-              </ul>
+              <div class="project-stack">
+                <span>JavaScript</span><span>MongoDB</span>
+              </div>
             </article>
+
             <article class="project-card">
-              <div class="project-label">Frontend</div>
+              <div class="project-top">
+                <span class="project-tag">Frontend</span>
+                <div class="project-links">
+                  <a href="#" aria-label="View code" class="icon-link">
+                    <svg viewBox="0 0 20 20" fill="none">
+                      <path
+                        d="M6.5 7L2 10l4.5 3M13.5 7L18 10l-4.5 3M11.5 5l-3 10"
+                        stroke="currentColor"
+                        stroke-width="1.4"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </a>
+                </div>
+              </div>
               <h3>Portfolio UI Experiments</h3>
               <p>
-                A set of UI components and layouts exploring clean, responsive
-                design patterns using modern CSS and vanilla JS.
+                A set of UI components exploring clean, responsive design
+                patterns with modern CSS and vanilla JS.
               </p>
-              <ul class="project-meta">
-                <li>HTML • CSS</li>
-                <li>JavaScript</li>
-              </ul>
+              <div class="project-stack">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span>
+              </div>
             </article>
           </div>
         </div>
       </section>
 
-      <section id="contact" class="section section-alt">
-        <div class="container section-inner">
-          <div class="section-header">
-            <h2>Contact</h2>
-            <p>Interested in collaborating or giving feedback? Reach out.</p>
-          </div>
-          <div class="contact-grid">
-            <div>
+      <!-- CONTACT -->
+      <section id="contact" class="section section-tinted">
+        <div class="container">
+          <div class="section-label">04 — Contact</div>
+          <div class="contact-layout">
+            <div class="contact-text">
+              <h2>Let's work<br />together.</h2>
               <p>
-                This is a static template. Replace the placeholders below with
-                your real contact details or wire this form to a backend or
-                service like Formspree.
+                Have a project in mind, or just want to talk through an idea?
+                I'd love to hear from you. Fill in the form or reach out
+                directly via the details below.
               </p>
-              <ul class="contact-list">
-                <li><span>Email:</span> your.email@example.com</li>
-                <li><span>GitHub:</span> github.com/your‑username</li>
-                <li><span>LinkedIn:</span> linkedin.com/in/your‑profile</li>
+              <ul class="contact-details">
+                <li>
+                  <span class="cd-label">Email</span>
+                  <a href="mailto:anuragpan6@gmail.com">anuragpan6@gmail.com</a>
+                </li>
+                <li>
+                  <span class="cd-label">GitHub</span>
+                  <a
+                    href="https://github.com/botanurag"
+                    target="_blank"
+                    rel="noopener"
+                    >github.com/botanurag</a
+                  >
+                </li>
               </ul>
             </div>
-            <form class="contact-form" id="contact-form">
-              <div class="form-row">
-                <label for="name">Name</label>
+
+            <form class="contact-form" id="contact-form" novalidate>
+              <div class="form-group">
+                <label for="name">Your name</label>
                 <input
                   id="name"
                   name="name"
                   type="text"
-                  placeholder="Your name"
+                  placeholder="Jane Smith"
+                  autocomplete="name"
                   required
                 />
+                <span class="field-error" id="name-error" role="alert"></span>
               </div>
-              <div class="form-row">
-                <label for="email">Email</label>
+              <div class="form-group">
+                <label for="email">Email address</label>
                 <input
                   id="email"
                   name="email"
                   type="email"
-                  placeholder="your.email@example.com"
+                  placeholder="jane@example.com"
+                  autocomplete="email"
                   required
                 />
+                <span class="field-error" id="email-error" role="alert"></span>
               </div>
-              <div class="form-row">
+              <div class="form-group">
                 <label for="message">Message</label>
                 <textarea
                   id="message"
                   name="message"
-                  rows="4"
-                  placeholder="What would you like to work on?"
+                  rows="5"
+                  placeholder="Tell me about your project…"
                   required
                 ></textarea>
+                <span
+                  class="field-error"
+                  id="message-error"
+                  role="alert"
+                ></span>
               </div>
-              <button type="submit" class="btn primary full-width">
-                Send (demo only)
+              <button
+                type="submit"
+                class="btn btn-primary btn-full"
+                id="submit-btn"
+              >
+                <span class="btn-label">Send message (demo only)</span>
+                <svg class="btn-arrow" viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M4 10h12M10 4l6 6-6 6"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
               </button>
+              <div
+                class="form-success"
+                id="form-success"
+                aria-live="polite"
+                hidden
+              >
+                <svg viewBox="0 0 20 20" fill="none">
+                  <circle
+                    cx="10"
+                    cy="10"
+                    r="9"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                  />
+                  <path
+                    d="M6.5 10l2.5 2.5L14 7"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                Message received — I'll be in touch shortly.
+              </div>
             </form>
           </div>
         </div>
       </section>
     </main>
 
+    <!-- FOOTER -->
     <footer class="site-footer">
       <div class="container footer-inner">
-        <p>© <span id="year"></span> Anurag · Built as a learning project.</p>
+        <span class="logo">AP<span class="logo-dot">.</span></span>
+        <p>© <span id="year"></span> Anurag Panthi. All rights reserved.</p>
+        <ul class="footer-links" role="list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
       </div>
     </footer>
 
