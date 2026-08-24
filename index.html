@@ -3,551 +3,767 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Anurag Panthi — Full-Stack Developer</title>
-    <meta
-      name="description"
-      content="Full-stack developer specialising in JavaScript, PostgreSQL, MongoDB, and TypeORM."
-    />
+    <title>Network &amp; Backend Portfolio | Request Journey</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <style>
+      :root {
+        --bg-deep: #040910;
+        --bg-panel: #0a121e;
+        --bg-card: #0e1b2c;
+        --bg-card-2: #0b1725;
+        --border: #1c344c;
+        --border-active: #3f8fd9;
+        --text-primary: #dceaff;
+        --text-secondary: #7fa0c4;
+        --text-dim: #4d6684;
+        --accent-blue: #4da6ff;
+        --accent-cyan: #2fd9e8;
+        --accent-green: #33e2a0;
+        --accent-amber: #ffb454;
+        --font-display: "Space Grotesk", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+        --font-body: "Inter", sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background:
+          radial-gradient(
+            circle at 15% 0%,
+            rgba(30, 70, 120, 0.18),
+            transparent 45%
+          ),
+          radial-gradient(
+            circle at 85% 100%,
+            rgba(20, 55, 95, 0.14),
+            transparent 50%
+          ),
+          var(--bg-deep);
+        font-family: var(--font-body);
+        color: var(--text-primary);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        padding: 32px 18px 60px;
+      }
+      .wrap {
+        max-width: 1180px;
+        width: 100%;
+      }
+
+      /* ---------- HEADER ---------- */
+      header {
+        text-align: center;
+        margin-bottom: 34px;
+      }
+      .eyebrow {
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        letter-spacing: 3px;
+        color: var(--accent-green);
+        text-transform: uppercase;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 14px;
+        padding: 5px 14px;
+        border: 1px solid rgba(51, 226, 160, 0.35);
+        border-radius: 20px;
+        background: rgba(51, 226, 160, 0.06);
+      }
+      .eyebrow .pulse {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent-green);
+        box-shadow: 0 0 8px var(--accent-green);
+        animation: blink 1.6s infinite;
+      }
+      h1 {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: clamp(1.9rem, 4.4vw, 3.1rem);
+        letter-spacing: 0.5px;
+        background: linear-gradient(135deg, #eaf4ff, #7cb3e8 55%, #bfe0ff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin-bottom: 8px;
+      }
+      header p.tagline {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+        font-family: var(--font-mono);
+        letter-spacing: 0.5px;
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.3;
+        }
+      }
+
+      /* ---------- FLOW PANEL ---------- */
+      .flow-panel {
+        background: linear-gradient(180deg, var(--bg-panel), #080e18);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 22px 22px 26px;
+        box-shadow:
+          0 30px 60px -25px rgba(0, 0, 0, 0.8),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+        margin-bottom: 22px;
+      }
+      .panel-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 22px;
+      }
+      .panel-title h2 {
+        font-family: var(--font-display);
+        font-size: 1rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      .panel-meta {
+        display: flex;
+        gap: 16px;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: var(--text-secondary);
+      }
+      .panel-meta span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .panel-meta .led {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent-cyan);
+        box-shadow: 0 0 8px var(--accent-cyan);
+      }
+
+      .journey {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .stage {
+        width: min(460px, 94%);
+        background: linear-gradient(160deg, var(--bg-card), var(--bg-card-2));
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px 20px;
+        text-align: center;
+        position: relative;
+        z-index: 2;
+        box-shadow:
+          0 6px 0 #050a12,
+          0 10px 20px rgba(0, 0, 0, 0.5);
+        transition:
+          border-color 0.25s,
+          box-shadow 0.25s;
+      }
+      .stage:hover {
+        border-color: var(--border-active);
+        box-shadow:
+          0 6px 0 #050a12,
+          0 0 22px rgba(77, 166, 255, 0.25);
+      }
+      .stage .num {
+        font-family: var(--font-mono);
+        font-size: 0.64rem;
+        color: var(--text-dim);
+        letter-spacing: 1.5px;
+        position: absolute;
+        left: 16px;
+        top: 14px;
+      }
+      .stage .name {
+        font-family: var(--font-mono);
+        font-weight: 600;
+        font-size: 0.85rem;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        color: var(--text-primary);
+      }
+      .stage .sub {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        color: var(--text-secondary);
+        margin-top: 4px;
+      }
+      .stage.highlight {
+        border-color: var(--accent-blue);
+        box-shadow:
+          0 6px 0 #050a12,
+          0 0 26px rgba(77, 166, 255, 0.3);
+      }
+      .stage.terminal {
+        border-color: var(--accent-green);
+        box-shadow:
+          0 6px 0 #050a12,
+          0 0 26px rgba(51, 226, 160, 0.28);
+      }
+
+      /* wire between stages */
+      .wire {
+        position: relative;
+        width: 2px;
+        height: 58px;
+        background: linear-gradient(var(--border), var(--border));
+        margin: 0;
+      }
+      .wire .tag {
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-family: var(--font-mono);
+        font-size: 0.64rem;
+        color: var(--text-secondary);
+        white-space: nowrap;
+      }
+      .wire .pkt {
+        position: absolute;
+        left: 50%;
+        top: -6px;
+        width: 7px;
+        height: 7px;
+        margin-left: -3.5px;
+        border-radius: 50%;
+        background: var(--accent-blue);
+        box-shadow: 0 0 9px var(--accent-blue);
+        animation: travelDown 1.3s linear infinite;
+      }
+      @keyframes travelDown {
+        0% {
+          top: -6px;
+          opacity: 0;
+        }
+        8% {
+          opacity: 1;
+        }
+        92% {
+          opacity: 1;
+        }
+        100% {
+          top: 100%;
+          opacity: 0;
+        }
+      }
+      .wire.response {
+        margin-top: 6px;
+      }
+      .wire.response .pkt {
+        background: var(--accent-green);
+        box-shadow: 0 0 9px var(--accent-green);
+        animation: travelUp 1.3s linear infinite;
+      }
+      @keyframes travelUp {
+        0% {
+          top: 100%;
+          opacity: 0;
+        }
+        8% {
+          opacity: 1;
+        }
+        92% {
+          opacity: 1;
+        }
+        100% {
+          top: -6px;
+          opacity: 0;
+        }
+      }
+
+      .lane-note {
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        color: var(--text-dim);
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin: 26px 0 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: min(460px, 94%);
+      }
+      .lane-note::before,
+      .lane-note::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+
+      /* ---------- LIVE LOG ---------- */
+      .log-panel {
+        margin-top: 22px;
+        background: #050a12;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px 16px;
+        height: 132px;
+        overflow: hidden;
+        position: relative;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+      }
+      .log-panel::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 14px;
+        background: linear-gradient(180deg, #050a12, transparent);
+      }
+      .log-head {
+        display: flex;
+        justify-content: space-between;
+        color: var(--text-dim);
+        font-size: 0.62rem;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+      #logbody {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .logline {
+        color: var(--text-secondary);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        animation: fadein 0.3s ease;
+      }
+      .logline .ok {
+        color: var(--accent-green);
+      }
+      .logline .warn {
+        color: var(--accent-amber);
+      }
+      .logline .path {
+        color: var(--accent-cyan);
+      }
+      @keyframes fadein {
+        from {
+          opacity: 0;
+          transform: translateY(3px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ---------- EXPERTISE ---------- */
+      .expertise-grid {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+        margin-top: 22px;
+      }
+      .expertise-card {
+        flex: 1 1 280px;
+        background: linear-gradient(160deg, var(--bg-card), var(--bg-card-2));
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 22px 24px;
+        box-shadow: 0 8px 0 #050a12;
+        transition:
+          border-color 0.25s,
+          box-shadow 0.25s;
+      }
+      .expertise-card:hover {
+        border-color: var(--border-active);
+        box-shadow:
+          0 8px 0 #050a12,
+          0 0 26px rgba(60, 140, 220, 0.25);
+      }
+      .expertise-title {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.02rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        letter-spacing: 0.4px;
+      }
+      .expertise-title svg {
+        width: 19px;
+        height: 19px;
+        flex-shrink: 0;
+      }
+      .expertise-list {
+        list-style: none;
+      }
+      .expertise-list li {
+        color: var(--text-secondary);
+        font-size: 0.84rem;
+        line-height: 1.9;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-mono);
+      }
+      .expertise-list li::before {
+        content: "▹";
+        color: var(--accent-blue);
+      }
+      .tech-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 14px;
+      }
+      .tech-badge {
+        background: #132238;
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 4px 12px;
+        font-size: 0.68rem;
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 24px;
+        color: var(--text-secondary);
+        font-size: 0.72rem;
+        letter-spacing: 1.5px;
+        font-family: var(--font-mono);
+      }
+      footer .dot {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        background: var(--accent-green);
+        border-radius: 50%;
+        margin-right: 8px;
+        box-shadow: 0 0 10px var(--accent-green);
+        animation: blink 1.5s infinite;
+      }
+      footer #latency {
+        color: var(--accent-cyan);
+      }
+
+      @media (max-width: 600px) {
+        .stage {
+          padding: 12px 14px;
+        }
+        .wire .tag {
+          left: 10px;
+          font-size: 0.6rem;
+        }
+      }
+    </style>
   </head>
   <body>
-    <!-- NAV -->
-    <nav class="nav" id="nav">
-      <div class="nav-inner">
-        <a href="#" class="logo">AP<span class="logo-dot">.</span></a>
-        <button
-          class="nav-toggle"
-          id="nav-toggle"
-          aria-label="Toggle navigation"
-          aria-expanded="false"
-        >
-          <span></span><span></span>
-        </button>
-        <ul class="nav-links" id="nav-links" role="list">
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-        <a href="#contact" class="nav-cta">Hire me</a>
+    <div class="wrap">
+      <header>
+        <div class="eyebrow">
+          <span class="pulse"></span>ALL SYSTEMS OPERATIONAL
+        </div>
+        <h1>How a Request Travels</h1>
+        <p class="tagline">
+          Client → ISP → Cloudflare → Cloud → App Server → Cache → Database
+        </p>
+      </header>
+
+      <div class="flow-panel">
+        <div class="panel-title">
+          <h2>Request Journey</h2>
+          <div class="panel-meta">
+            <span><i class="led"></i>10 hops</span>
+            <span
+              ><i class="led"></i>latency
+              <span id="latency-inline">0.8</span>ms</span
+            >
+          </div>
+        </div>
+
+        <div class="journey">
+          <div class="stage">
+            <span class="num">01</span>
+            <div class="name">Client Device</div>
+            <span class="sub">Browser / app sends the request</span>
+          </div>
+
+          <div class="wire" style="animation-delay: 0s">
+            <span class="tag">connects over Wi-Fi</span
+            ><span class="pkt" style="animation-delay: 0s"></span>
+          </div>
+
+          <div class="stage">
+            <span class="num">02</span>
+            <div class="name">Home Wi-Fi Router</div>
+            <span class="sub">NAT · DHCP · local network</span>
+          </div>
+
+          <div class="wire">
+            <span class="tag">out to the internet</span
+            ><span class="pkt" style="animation-delay: 0.15s"></span>
+          </div>
+
+          <div class="stage">
+            <span class="num">03</span>
+            <div class="name">ISP Router</div>
+            <span class="sub">Carrier network hands it off</span>
+          </div>
+
+          <div class="wire">
+            <span class="tag">DNS lookup</span
+            ><span class="pkt" style="animation-delay: 0.3s"></span>
+          </div>
+
+          <div class="stage">
+            <span class="num">04</span>
+            <div class="name">Cloudflare</div>
+            <span class="sub"
+              >Resolves the domain to an IP, filters traffic</span
+            >
+          </div>
+
+          <div class="wire">
+            <span class="tag">routed to the data center</span
+            ><span class="pkt" style="animation-delay: 0.45s"></span>
+          </div>
+
+          <div class="stage">
+            <span class="num">05</span>
+            <div class="name">AWS / Google Cloud</div>
+            <span class="sub">Request reaches the cloud provider's edge</span>
+          </div>
+
+          <div class="wire">
+            <span class="tag">packet inspection</span
+            ><span class="pkt" style="animation-delay: 0.6s"></span>
+          </div>
+
+          <div class="stage">
+            <span class="num">06</span>
+            <div class="name">Cloud Firewall</div>
+            <span class="sub"
+              >Security group / WAF filters malicious traffic</span
+            >
+          </div>
+
+          <div class="wire">
+            <span class="tag">load balanced</span
+            ><span class="pkt" style="animation-delay: 0.75s"></span>
+          </div>
+
+          <div class="stage">
+            <span class="num">07</span>
+            <div class="name">Internal Router</div>
+            <span class="sub">Routes to a healthy server instance</span>
+          </div>
+
+          <div class="wire">
+            <span class="tag">request received</span
+            ><span class="pkt" style="animation-delay: 0.9s"></span>
+          </div>
+
+          <div class="stage highlight">
+            <span class="num">08</span>
+            <div class="name">Application Server</div>
+            <span class="sub">Executes the request code</span>
+          </div>
+
+          <div class="wire">
+            <span class="tag">checks cache first</span
+            ><span class="pkt" style="animation-delay: 1.05s"></span>
+          </div>
+
+          <div class="stage">
+            <span class="num">09</span>
+            <div class="name">Redis</div>
+            <span class="sub">Looks up the cached result</span>
+          </div>
+
+          <div class="wire">
+            <span class="tag">cache miss → query</span
+            ><span class="pkt" style="animation-delay: 1.2s"></span>
+          </div>
+
+          <div class="stage terminal">
+            <span class="num">10</span>
+            <div class="name">Database</div>
+            <span class="sub">Reads the data (Postgres / MongoDB)</span>
+          </div>
+
+          <div class="lane-note">response travels back the same way</div>
+
+          <div class="wire response">
+            <span class="tag">data returned</span><span class="pkt"></span>
+          </div>
+
+          <div class="stage highlight">
+            <div class="name">Client Device</div>
+            <span class="sub">Receives the response</span>
+          </div>
+        </div>
+
+        <div class="log-panel">
+          <div class="log-head">
+            <span>Live Traffic</span><span id="logclock">00:00:00</span>
+          </div>
+          <div id="logbody"></div>
+        </div>
       </div>
-    </nav>
 
-    <!-- HERO -->
-    <header class="hero" id="home">
-      <div class="hero-bg">
-        <div class="hero-glow glow-1"></div>
-        <div class="hero-glow glow-2"></div>
-        <div class="grid-overlay"></div>
-      </div>
-      <div class="container hero-inner">
-        <div class="hero-text">
-          <div class="badge">
-            <span class="badge-dot"></span>
-            Available for freelance &amp; collaboration
+      <div class="expertise-grid">
+        <div class="expertise-card">
+          <div class="expertise-title">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#4da6ff"
+              stroke-width="1.6"
+            >
+              <circle cx="12" cy="5" r="2.4" />
+              <circle cx="5" cy="19" r="2.4" />
+              <circle cx="19" cy="19" r="2.4" />
+              <path d="M12 7.4V12M12 12L6.6 17M12 12l5.4 5" />
+            </svg>
+            Network Engineering
           </div>
-          <h1>
-            Hi, I'm <span class="name-highlight">Anurag</span><br />
-            I build full-stack<br />web applications <br />
-            some basic networking as well.
-          </h1>
-          <p class="hero-sub">
-            I craft reliable backends and polished frontends using
-            <strong>JavaScript</strong>, <strong>PostgreSQL</strong>,
-            <strong>MongoDB</strong>, and <strong>TypeORM</strong>.
-          </p>
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">See my work</a>
-            <a href="#contact" class="btn btn-ghost">Get in touch</a>
+          <ul class="expertise-list">
+            <li>BGP / OSPF / MPLS / VRF</li>
+            <li>VLAN / VXLAN / STP / LACP</li>
+            <li>Firewall / VPN / IDS-IPS</li>
+            <li>Network automation</li>
+            <li>SD-WAN / cloud networking</li>
+          </ul>
+          <div class="tech-badges">
+            <span class="tech-badge">Cisco</span
+            ><span class="tech-badge">Juniper</span>
+            <span class="tech-badge">Arista</span
+            ><span class="tech-badge">Palo Alto</span>
+            <span class="tech-badge">Ansible</span
+            ><span class="tech-badge">Python</span>
           </div>
         </div>
-        <div class="hero-visual" aria-hidden="true">
-          <div class="code-card">
-            <div class="code-bar">
-              <span class="cb red"></span>
-              <span class="cb amber"></span>
-              <span class="cb green"></span>
-              <span class="code-filename">stack.config.ts</span>
-            </div>
-            <pre
-              class="code-pre"
-            ><code><span class="t-keyword">type</span> <span class="t-type">Stack</span> = {
-  language: <span class="t-str">string</span>;
-  databases: <span class="t-str">string</span>[];
-  orm: <span class="t-str">string</span>;
-};
-
-<span class="t-keyword">export const</span> <span class="t-var">myStack</span>: <span class="t-type">Stack</span> = {
-  language: <span class="t-str">"JavaScript"</span>,
-  databases: [
-    <span class="t-str">"PostgreSQL"</span>,
-    <span class="t-str">"MongoDB"</span>
-  ],
-  orm: <span class="t-str">"TypeORM"</span>
-};</code></pre>
+        <div class="expertise-card">
+          <div class="expertise-title">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#2fd9e8"
+              stroke-width="1.6"
+            >
+              <rect x="3" y="4" width="18" height="6" rx="1.4" />
+              <rect x="3" y="14" width="18" height="6" rx="1.4" />
+              <circle cx="7" cy="7" r=".9" fill="#2fd9e8" />
+              <circle cx="7" cy="17" r=".9" fill="#2fd9e8" />
+            </svg>
+            Backend Development
           </div>
-          <div class="stat-chips">
-            <div class="chip">
-              <span class="chip-num">2+</span
-              ><span class="chip-label">Years building</span>
-            </div>
-            <div class="chip">
-              <span class="chip-num">3</span
-              ><span class="chip-label">Projects shipped</span>
-            </div>
-            <div class="chip">
-              <span class="chip-num">4</span
-              ><span class="chip-label">Core technologies</span>
-            </div>
+          <ul class="expertise-list">
+            <li>REST &amp; WebSocket APIs</li>
+            <li>Node.js / Express / Fastify</li>
+            <li>PostgreSQL / MongoDB / Redis</li>
+            <li>Queues &amp; background jobs</li>
+            <li>Cloud deployment &amp; CI/CD</li>
+          </ul>
+          <div class="tech-badges">
+            <span class="tech-badge">TypeScript</span
+            ><span class="tech-badge">Node.js</span>
+            <span class="tech-badge">Fastify</span
+            ><span class="tech-badge">BullMQ</span>
+            <span class="tech-badge">Docker</span
+            ><span class="tech-badge">MongoDB</span>
           </div>
         </div>
       </div>
-      <a href="#about" class="scroll-hint" aria-label="Scroll to about section">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-          <path
-            d="M10 4v12M4 10l6 6 6-6"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-      </a>
-    </header>
 
-    <main>
-      <!-- ABOUT -->
-      <section id="about" class="section">
-        <div class="container">
-          <div class="section-label">01 — About</div>
-          <div class="about-grid">
-            <div class="about-text">
-              <h2>Building products I'd<br />be proud to use.</h2>
-              <p>
-                I'm a full-stack developer focused on the intersection of data
-                and UI — where well-designed APIs meet clean, minimal
-                interfaces. I enjoy turning complex requirements into
-                applications that are simple to use and easy to maintain.
-              </p>
-              <p>
-                This portfolio showcases my core stack and a few example
-                projects. Whether you need a REST API, a database schema, or a
-                polished frontend, I'm happy to talk through what you're
-                building.
-              </p>
-            </div>
-            <div class="currently-card">
-              <h3>Currently exploring</h3>
-              <ul class="explore-list">
-                <li>
-                  <svg class="check-icon" viewBox="0 0 16 16" fill="none">
-                    <circle
-                      cx="8"
-                      cy="8"
-                      r="7"
-                      stroke="currentColor"
-                      stroke-width="1.2"
-                    />
-                    <path
-                      d="M5 8l2 2 4-4"
-                      stroke="currentColor"
-                      stroke-width="1.3"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                  REST APIs with Node.js &amp; TypeORM
-                </li>
-                <li>
-                  <svg class="check-icon" viewBox="0 0 16 16" fill="none">
-                    <circle
-                      cx="8"
-                      cy="8"
-                      r="7"
-                      stroke="currentColor"
-                      stroke-width="1.2"
-                    />
-                    <path
-                      d="M5 8l2 2 4-4"
-                      stroke="currentColor"
-                      stroke-width="1.3"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                  Schema design in PostgreSQL &amp; MongoDB
-                </li>
-                <li>
-                  <svg class="check-icon" viewBox="0 0 16 16" fill="none">
-                    <circle
-                      cx="8"
-                      cy="8"
-                      r="7"
-                      stroke="currentColor"
-                      stroke-width="1.2"
-                    />
-                    <path
-                      d="M5 8l2 2 4-4"
-                      stroke="currentColor"
-                      stroke-width="1.3"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                  Component-based UI &amp; design systems
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
+      <footer>
+        <span class="dot"></span>ALL SYSTEMS OPERATIONAL · TRAFFIC FLOWING ·
+        LATENCY <span id="latency">0.8</span>ms
+      </footer>
+    </div>
 
-      <!-- SKILLS -->
-      <section id="skills" class="section section-tinted">
-        <div class="container">
-          <div class="section-label">02 — Tech stack</div>
-          <h2 class="section-title">What I work with</h2>
-          <p class="section-sub">
-            Four technologies I use together to ship complete, production-ready
-            applications.
-          </p>
-          <div class="skills-grid">
-            <div class="skill-card" data-tech="js">
-              <div class="skill-icon">
-                <svg viewBox="0 0 32 32" fill="none">
-                  <rect width="32" height="32" rx="8" fill="#F7DF1E" />
-                  <path
-                    d="M8 24.5l2.3-1.4c.45.8.85 1.47 1.83 1.47.93 0 1.52-.36 1.52-1.77V14h2.84v8.84c0 2.92-1.71 4.25-4.2 4.25-2.25 0-3.56-1.17-4.29-2.59zM19 24.2l2.3-1.33c.6 1 1.38 1.74 2.76 1.74 1.16 0 1.9-.58 1.9-1.38 0-.96-.76-1.3-2.04-1.86l-.7-.3c-2.02-.86-3.36-1.94-3.36-4.22 0-2.1 1.6-3.7 4.1-3.7 1.78 0 3.06.62 3.98 2.24L25.7 16.6c-.48-.86-1-.2-2.04-.2-.93 0-1.52.6-1.52 1.4 0 .97.6 1.37 1.97 1.97l.7.3c2.38 1.02 3.72 2.06 3.72 4.4 0 2.52-1.98 3.9-4.64 3.9-2.6 0-4.28-1.24-5.1-2.87"
-                    fill="#000"
-                  />
-                </svg>
-              </div>
-              <h3>JavaScript</h3>
-              <p>Modern JS for interactive frontends and backend services.</p>
-              <ul class="skill-tags">
-                <li>Async / await</li>
-                <li>Modular architecture</li>
-                <li>API integration</li>
-              </ul>
-            </div>
+    <script>
+      function tick() {
+        const d = new Date();
+        document.getElementById("logclock").textContent = d
+          .toTimeString()
+          .slice(0, 8);
+      }
+      setInterval(tick, 1000);
+      tick();
 
-            <div class="skill-card" data-tech="pg">
-              <div class="skill-icon">
-                <svg viewBox="0 0 32 32" fill="none">
-                  <rect width="32" height="32" rx="8" fill="#336791" />
-                  <text
-                    x="16"
-                    y="22"
-                    text-anchor="middle"
-                    font-size="14"
-                    font-weight="700"
-                    fill="white"
-                    font-family="monospace"
-                  >
-                    PG
-                  </text>
-                </svg>
-              </div>
-              <h3>PostgreSQL</h3>
-              <p>
-                Relational database design with efficient queries and data
-                integrity.
-              </p>
-              <ul class="skill-tags">
-                <li>Schema &amp; relations</li>
-                <li>Joins &amp; indexing</li>
-                <li>Migrations</li>
-              </ul>
-            </div>
+      function jitterLatency() {
+        const v = (0.6 + Math.random() * 0.9).toFixed(1);
+        document.getElementById("latency").textContent = v;
+        document.getElementById("latency-inline").textContent = v;
+      }
+      setInterval(jitterLatency, 1400);
 
-            <div class="skill-card" data-tech="mg">
-              <div class="skill-icon">
-                <svg viewBox="0 0 32 32" fill="none">
-                  <rect width="32" height="32" rx="8" fill="#47A248" />
-                  <text
-                    x="16"
-                    y="22"
-                    text-anchor="middle"
-                    font-size="11"
-                    font-weight="700"
-                    fill="white"
-                    font-family="monospace"
-                  >
-                    MDB
-                  </text>
-                </svg>
-              </div>
-              <h3>MongoDB</h3>
-              <p>
-                Document-based data modelling for flexible, JSON-like storage.
-              </p>
-              <ul class="skill-tags">
-                <li>Collections &amp; docs</li>
-                <li>Aggregation</li>
-                <li>Flexible schemas</li>
-              </ul>
-            </div>
-
-            <div class="skill-card" data-tech="to">
-              <div class="skill-icon">
-                <svg viewBox="0 0 32 32" fill="none">
-                  <rect width="32" height="32" rx="8" fill="#E83524" />
-                  <text
-                    x="16"
-                    y="22"
-                    text-anchor="middle"
-                    font-size="10"
-                    font-weight="700"
-                    fill="white"
-                    font-family="monospace"
-                  >
-                    ORM
-                  </text>
-                </svg>
-              </div>
-              <h3>TypeORM</h3>
-              <p>
-                Mapping TypeScript models to SQL databases with a clean typed
-                API.
-              </p>
-              <ul class="skill-tags">
-                <li>Entities &amp; repos</li>
-                <li>Relations</li>
-                <li>PostgreSQL integration</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- PROJECTS -->
-      <section id="projects" class="section">
-        <div class="container">
-          <div class="section-label">03 — Projects</div>
-          <h2 class="section-title">Things I've built</h2>
-          <p class="section-sub">
-            A selection of projects demonstrating my full-stack capabilities.
-          </p>
-          <div class="projects-grid">
-            <article class="project-card project-featured">
-              <div class="project-top">
-                <span class="project-tag">Full-Stack</span>
-                <div class="project-links">
-                  <a href="#" aria-label="View code" class="icon-link">
-                    <svg viewBox="0 0 20 20" fill="none">
-                      <path
-                        d="M6.5 7L2 10l4.5 3M13.5 7L18 10l-4.5 3M11.5 5l-3 10"
-                        stroke="currentColor"
-                        stroke-width="1.4"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                  </a>
-                </div>
-              </div>
-              <h3>TaskFlow API</h3>
-              <p>
-                A task management REST API with authentication and role-based
-                access control, built for teams who need reliable data handling.
-              </p>
-              <div class="project-stack">
-                <span>Node.js</span><span>JavaScript</span
-                ><span>PostgreSQL</span><span>TypeORM</span>
-              </div>
-            </article>
-
-            <article class="project-card">
-              <div class="project-top">
-                <span class="project-tag">Backend</span>
-                <div class="project-links">
-                  <a href="#" aria-label="View code" class="icon-link">
-                    <svg viewBox="0 0 20 20" fill="none">
-                      <path
-                        d="M6.5 7L2 10l4.5 3M13.5 7L18 10l-4.5 3M11.5 5l-3 10"
-                        stroke="currentColor"
-                        stroke-width="1.4"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                  </a>
-                </div>
-              </div>
-              <h3>Analytics Event Store</h3>
-              <p>
-                Event collection service using MongoDB for flexible schemas and
-                time-series dashboard queries.
-              </p>
-              <div class="project-stack">
-                <span>JavaScript</span><span>MongoDB</span>
-              </div>
-            </article>
-
-            <article class="project-card">
-              <div class="project-top">
-                <span class="project-tag">Frontend</span>
-                <div class="project-links">
-                  <a href="#" aria-label="View code" class="icon-link">
-                    <svg viewBox="0 0 20 20" fill="none">
-                      <path
-                        d="M6.5 7L2 10l4.5 3M13.5 7L18 10l-4.5 3M11.5 5l-3 10"
-                        stroke="currentColor"
-                        stroke-width="1.4"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                  </a>
-                </div>
-              </div>
-              <h3>Portfolio UI Experiments</h3>
-              <p>
-                A set of UI components exploring clean, responsive design
-                patterns with modern CSS and vanilla JS.
-              </p>
-              <div class="project-stack">
-                <span>HTML</span><span>CSS</span><span>JavaScript</span>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- CONTACT -->
-      <section id="contact" class="section section-tinted">
-        <div class="container">
-          <div class="section-label">04 — Contact</div>
-          <div class="contact-layout">
-            <div class="contact-text">
-              <h2>Let's work<br />together.</h2>
-              <p>
-                Have a project in mind, or just want to talk through an idea?
-                I'd love to hear from you. Fill in the form or reach out
-                directly via the details below.
-              </p>
-              <ul class="contact-details">
-                <li>
-                  <span class="cd-label">Email</span>
-                  <a href="mailto:anuragpan6@gmail.com">anuragpan6@gmail.com</a>
-                </li>
-                <li>
-                  <span class="cd-label">GitHub</span>
-                  <a
-                    href="https://github.com/botanurag"
-                    target="_blank"
-                    rel="noopener"
-                    >github.com/botanurag</a
-                  >
-                </li>
-              </ul>
-            </div>
-
-            <form class="contact-form" id="contact-form" novalidate>
-              <div class="form-group">
-                <label for="name">Your name</label>
-                <input
-                  id="name"
-                  name="name"
-                  type="text"
-                  placeholder="Jane Smith"
-                  autocomplete="name"
-                  required
-                />
-                <span class="field-error" id="name-error" role="alert"></span>
-              </div>
-              <div class="form-group">
-                <label for="email">Email address</label>
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  placeholder="jane@example.com"
-                  autocomplete="email"
-                  required
-                />
-                <span class="field-error" id="email-error" role="alert"></span>
-              </div>
-              <div class="form-group">
-                <label for="message">Message</label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows="5"
-                  placeholder="Tell me about your project…"
-                  required
-                ></textarea>
-                <span
-                  class="field-error"
-                  id="message-error"
-                  role="alert"
-                ></span>
-              </div>
-              <button
-                type="submit"
-                class="btn btn-primary btn-full"
-                id="submit-btn"
-              >
-                <span class="btn-label">Send message (demo only)</span>
-                <svg class="btn-arrow" viewBox="0 0 20 20" fill="none">
-                  <path
-                    d="M4 10h12M10 4l6 6-6 6"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </button>
-              <div
-                class="form-success"
-                id="form-success"
-                aria-live="polite"
-                hidden
-              >
-                <svg viewBox="0 0 20 20" fill="none">
-                  <circle
-                    cx="10"
-                    cy="10"
-                    r="9"
-                    stroke="currentColor"
-                    stroke-width="1.4"
-                  />
-                  <path
-                    d="M6.5 10l2.5 2.5L14 7"
-                    stroke="currentColor"
-                    stroke-width="1.4"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-                Message received — I'll be in touch shortly.
-              </div>
-            </form>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <span class="logo">AP<span class="logo-dot">.</span></span>
-        <p>© <span id="year"></span> Anurag Panthi. All rights reserved.</p>
-        <ul class="footer-links" role="list">
-          <li><a href="#about">About</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </div>
-    </footer>
-
-    <script src="script.js"></script>
+      const methods = ["GET", "POST", "PUT", "DELETE"];
+      const paths = [
+        "/api/auth/login",
+        "/api/users/me",
+        "/api/orders",
+        "/api/inventory",
+        "/ws/connect",
+        "/api/payments",
+        "/api/search",
+        "/api/notifications",
+      ];
+      const statuses = [
+        { c: 200, cls: "ok" },
+        { c: 201, cls: "ok" },
+        { c: 204, cls: "ok" },
+        { c: 304, cls: "ok" },
+        { c: 429, cls: "warn" },
+        { c: 500, cls: "warn" },
+      ];
+      const logbody = document.getElementById("logbody");
+      const MAX_LINES = 7;
+      function pad(n) {
+        return n.toString().padStart(2, "0");
+      }
+      function addLogLine() {
+        const now = new Date();
+        const ts = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+        const method = methods[Math.floor(Math.random() * methods.length)];
+        const path = paths[Math.floor(Math.random() * paths.length)];
+        const status = statuses[Math.floor(Math.random() * statuses.length)];
+        const ms = (Math.random() * 80 + 4).toFixed(0);
+        const line = document.createElement("div");
+        line.className = "logline";
+        line.innerHTML = `${ts}  <span class="path">${method} ${path}</span>  →  <span class="${status.cls}">${status.c}</span>  ${ms}ms`;
+        logbody.appendChild(line);
+        while (logbody.children.length > MAX_LINES) {
+          logbody.removeChild(logbody.firstChild);
+        }
+      }
+      setInterval(addLogLine, 900);
+      for (let i = 0; i < 5; i++) addLogLine();
+    </script>
   </body>
 </html>
